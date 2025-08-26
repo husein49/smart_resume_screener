@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-lg p-4">
+      <h3 class="text-center mb-3">Upload Your Resume</h3>
+      <form action="/analyze" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label class="form-label">Upload Resume (PDF/DOCX)</label>
+          <input type="file" class="form-control" name="resume" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Job Description</label>
+          <textarea class="form-control" name="jd" rows="4" placeholder="Paste job description here..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Analyze Resume</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

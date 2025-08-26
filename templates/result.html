@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Analysis Result</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8f9fa; }
+    .card { border-radius: 15px; }
+    .badge { font-size: 14px; margin: 3px; }
+    .progress { height: 25px; border-radius: 15px; }
+    .progress-bar { font-weight: bold; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="/">Smart Resume Screener</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="row justify-content-center mb-4">
+      <div class="col-md-8">
+        <div class="card shadow p-4">
+          <h3 class="text-center mb-3">Resume Match Score</h3>
+          <div class="progress mb-3">
+            <div class="progress-bar bg-success" role="progressbar" 
+                 style="width: {{ score }}%;" 
+                 aria-valuenow="{{ score }}" aria-valuemin="0" aria-valuemax="100">
+              {{ score }}%
+            </div>
+          </div>
+          <p class="text-center text-muted">This score represents how well your resume matches the job description.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Job Description -->
+      <div class="col-md-6">
+        <div class="card shadow p-4">
+          <h5 class="mb-3">Job Description</h5>
+          <p class="text-muted">{{ jd }}</p>
+        </div>
+      </div>
+
+      <!-- Skills Analysis -->
+      <div class="col-md-6">
+        <div class="card shadow p-4">
+          <h5 class="mb-3">Skills Match</h5>
+          
+          <h6 class="text-success">✅ Matched Skills</h6>
+          {% if matched_skills %}
+            {% for skill in matched_skills %}
+              <span class="badge bg-success">{{ skill }}</span>
+            {% endfor %}
+          {% else %}
+            <p class="text-muted">No matched skills found.</p>
+          {% endif %}
+
+          <hr>
+
+          <h6 class="text-danger">❌ Missing Skills</h6>
+          {% if missing_skills %}
+            {% for skill in missing_skills %}
+              <span class="badge bg-danger">{{ skill }}</span>
+            {% endfor %}
+          {% else %}
+            <p class="text-muted">No missing skills detected.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggestions -->
+    <div class="row mt-4">
+      <div class="col-md-12">
+        <div class="card shadow p-4">
+          <h5 class="mb-3">Suggestions to Improve</h5>
+          <ul>
+            {% if suggestions %}
+              {% for suggestion in suggestions %}
+                <li>{{ suggestion }}</li>
+              {% endfor %}
+            {% else %}
+              <li>No suggestions at the moment. Your resume looks great!</li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

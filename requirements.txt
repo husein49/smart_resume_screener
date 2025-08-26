@@ -1,0 +1,7 @@
+flask
+spacy
+sentence-transformers
+pdfplumber
+python-docx
+scikit-learn
+docx2txt
